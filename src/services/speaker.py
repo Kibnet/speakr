@@ -29,8 +29,13 @@ def find_user_speaker(user_id, name):
     """
     if not name or is_generic_speaker_label(name):
         return None
+    # SQLite LOWER folds ASCII only. Use the same Unicode function as search;
+    # a missed existing person also silently skips training their voice.
+    sqlite = db.session.get_bind().dialect.name == 'sqlite'
+    folded = func.speakr_casefold(Speaker.name) if sqlite else func.lower(Speaker.name)
+    key = name.strip().casefold() if sqlite else name.strip().lower()
     return (Speaker.query
-            .filter(Speaker.user_id == user_id, func.lower(Speaker.name) == name.strip().lower())
+            .filter(Speaker.user_id == user_id, folded == key)
             .order_by(Speaker.use_count.desc(), Speaker.id.asc())
             .first())
 

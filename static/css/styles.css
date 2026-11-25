@@ -4738,6 +4738,8 @@ html.asr-editor-long body .modal-overlay {
     .asr-editor-player { padding: var(--sp-2) var(--sp-3); }
     .asr-editor-footer { padding: var(--sp-2) var(--sp-3); flex-wrap: wrap; row-gap: var(--sp-2); }
     .asr-editor-footer__status--hint { display: none; }
+    .asr-editor-footer__actions { flex: 1 1 100%; min-width: 0; margin-left: 0; flex-wrap: wrap; }
+    .asr-editor-footer__actions > .btn { max-width: 100%; white-space: normal; min-height: 44px; }
     .asr-editor-footer__summary { order: -1; flex: 1 0 100%; margin-left: 0; min-height: 32px; font-size: 0.8125rem; }
     .asr-toolbar {
         padding: var(--sp-1) var(--sp-2);

@@ -2,7 +2,7 @@
 import os
 import pytest
 pytestmark=pytest.mark.skipif(os.environ.get('SPEAKR_BROWSER_SMOKE')!='1',reason='running browser fixture required')
-from test_asr_editor_ui import Editor,MEETING_TITLE
+from test_asr_editor_ui import Editor,MEETING_TITLE,browser
 
 @pytest.mark.parametrize('language',['ru','en'])
 @pytest.mark.parametrize('width',[360,390])
